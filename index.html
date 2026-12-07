@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My QR Studio</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
@@ -83,7 +84,11 @@ input, select, textarea {
     font-family: inherit;
 }
 
-textarea { min-height: 100px; resize: vertical; }
+textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.5;
+}
 
 .colors {
     display: flex;
@@ -100,7 +105,9 @@ textarea { min-height: 100px; resize: vertical; }
     outline: 1px solid #ddd;
 }
 
-.color-option.selected { outline: 2px solid #2563eb; }
+.color-option.selected {
+    outline: 2px solid #2563eb;
+}
 
 .upload-box {
     border: 2px dashed #d1d5db;
@@ -253,7 +260,12 @@ button {
     line-height: 1.5;
 }
 
-.hidden { display: none; }
+.help-text {
+    color: #888;
+    font-size: 12px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
 
 footer {
     text-align: center;
@@ -390,6 +402,7 @@ footer {
 </footer>
 
 <script>
+
 let qrColor = "#000000";
 let logoImage = null;
 let qrGenerated = false;
@@ -438,13 +451,18 @@ function renderFields() {
     }
 
     if (type === "text") {
-        html = area("text", "Your Text", "Enter your text here...");
+        html =
+            area("text", "Enter Your Text", "Enter your message here...") +
+            `<p class="help-text">
+                Plain Text QR Code. Supports Chinese, English, numbers and multiple lines.
+                The QR Code stores your text directly, not a Google search URL.
+            </p>`;
     }
 
     if (type === "wifi") {
         html =
             field("ssid", "Wi-Fi Name", "Your Wi-Fi name") +
-            field("password", "Wi-Fi Password", "Your password", "text") +
+            field("password", "Wi-Fi Password", "Your password") +
             `<div class="field">
                 <label for="security">Security</label>
                 <select id="security">
@@ -477,8 +495,11 @@ function renderFields() {
 
     if (type === "location") {
         html =
-            field("latitude", "Latitude", "40.7128", "number") +
-            field("longitude", "Longitude", "-74.0060", "number");
+            field("address", "Enter Address or Place", "e.g. Times Square, New York") +
+            `<p class="help-text">
+                Enter a street address, city, landmark or business name.
+                Scanning the QR Code will open Google Maps.
+            </p>`;
     }
 
     if (type === "calendar") {
@@ -537,25 +558,38 @@ function escapeWifi(value) {
 function buildPayload() {
     const type = qrType.value;
 
+    // Website
     if (type === "url") {
         let url = getValue("url");
+
         if (!url) throw new Error("Please enter a website URL.");
-        if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+
+        if (!/^https?:\/\//i.test(url)) {
+            url = "https://" + url;
+        }
+
         return url;
     }
 
+    // Plain Text
     if (type === "text") {
-        const text = getValue("text");
-        if (!text) throw new Error("Please enter some text.");
+        const text = document.getElementById("text").value;
+
+        if (!text.trim()) {
+            throw new Error("Please enter some text.");
+        }
+
         return text;
     }
 
+    // Wi-Fi
     if (type === "wifi") {
         const ssid = getValue("ssid");
         const password = getValue("password");
         const security = getValue("security");
 
         if (!ssid) throw new Error("Please enter your Wi-Fi name.");
+
         if (security !== "nopass" && !password) {
             throw new Error("Please enter your Wi-Fi password.");
         }
@@ -563,6 +597,7 @@ function buildPayload() {
         return `WIFI:T:${security};S:${escapeWifi(ssid)};P:${escapeWifi(password)};;`;
     }
 
+    // Contact
     if (type === "contact") {
         const name = getValue("name");
         const company = getValue("company");
@@ -586,38 +621,47 @@ function buildPayload() {
         ].filter(Boolean).join("\n");
     }
 
+    // Email
     if (type === "email") {
         const email = getValue("emailTo");
+
         if (!email) throw new Error("Please enter an email address.");
 
         const params = new URLSearchParams();
-        if (getValue("subject")) params.set("subject", getValue("subject"));
-        if (getValue("emailBody")) params.set("body", getValue("emailBody"));
+
+        if (getValue("subject")) {
+            params.set("subject", getValue("subject"));
+        }
+
+        if (getValue("emailBody")) {
+            params.set("body", getValue("emailBody"));
+        }
 
         return `mailto:${email}?${params.toString()}`;
     }
 
+    // Phone
     if (type === "phone") {
         const phone = getValue("phoneNumber");
+
         if (!phone) throw new Error("Please enter a phone number.");
+
         return `tel:${phone}`;
     }
 
+    // Location
     if (type === "location") {
-        const lat = getValue("latitude");
-        const lng = getValue("longitude");
+        const address = getValue("address");
 
-        if (!lat || !lng) throw new Error("Please enter latitude and longitude.");
-
-        if (!Number.isFinite(Number(lat)) || !Number.isFinite(Number(lng)) ||
-            Number(lat) < -90 || Number(lat) > 90 ||
-            Number(lng) < -180 || Number(lng) > 180) {
-            throw new Error("Please enter valid coordinates.");
+        if (!address) {
+            throw new Error("Please enter an address or place.");
         }
 
-        return `geo:${lat},${lng}`;
+        return "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(address);
     }
 
+    // Calendar Event
     if (type === "calendar") {
         const title = getValue("eventTitle");
         const start = getValue("eventStart");
@@ -631,13 +675,16 @@ function buildPayload() {
         const startDate = new Date(start);
         const endDate = new Date(end);
 
-        if (isNaN(startDate.getTime()) || isNaN(endDate.getTime()) ||
+        if (isNaN(startDate.getTime()) ||
+            isNaN(endDate.getTime()) ||
             endDate <= startDate) {
             throw new Error("Please check the event dates and times.");
         }
 
         function formatDate(date) {
-            return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+            return date.toISOString()
+                .replace(/[-:]/g, "")
+                .replace(/\.\d{3}/, "");
         }
 
         function escapeEvent(value) {
@@ -660,17 +707,25 @@ function buildPayload() {
         ].filter(Boolean).join("\r\n");
     }
 
+    // Social Media
     if (type === "social") {
         let url = getValue("socialUrl");
-        if (!url) throw new Error("Please enter your social media profile URL.");
-        if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+
+        if (!url) {
+            throw new Error("Please enter your social media profile URL.");
+        }
+
+        if (!/^https?:\/\//i.test(url)) {
+            url = "https://" + url;
+        }
+
         return url;
     }
 
     throw new Error("Unsupported content type.");
 }
 
-// Select QR Code color
+// Color Selection
 document.querySelectorAll(".color-option").forEach(option => {
     option.addEventListener("click", function() {
         document.querySelectorAll(".color-option")
@@ -683,9 +738,10 @@ document.querySelectorAll(".color-option").forEach(option => {
     });
 });
 
-// Update Logo size
+// Logo Size
 function updateLogoSize() {
     const value = Number(logoSize.value);
+
     logoSizeValue.textContent = value + "%";
     logoOverlay.style.width = value + "%";
     logoOverlay.style.height = value + "%";
@@ -696,6 +752,7 @@ logoSize.addEventListener("input", updateLogoSize);
 // Upload Logo
 logoInput.addEventListener("change", function() {
     const file = this.files[0];
+
     if (!file) return;
 
     if (!["image/png", "image/jpeg"].includes(file.type)) {
@@ -775,8 +832,9 @@ function generateQR() {
         qrGenerated = true;
 
         return true;
+
     } catch (error) {
-        alert("This information is too long for a QR Code. Please shorten it.");
+        alert("Unable to generate this QR Code. Please shorten the content.");
         qrGenerated = false;
         return false;
     }
@@ -825,11 +883,12 @@ document.getElementById("downloadBtn")
     output.height = size;
 
     const ctx = output.getContext("2d");
+
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, size, size);
     ctx.drawImage(sourceCanvas, 0, 0, size, size);
 
-    // Add Logo in the center
+    // Add Logo
     if (logoImage) {
         const logoPercent = Number(logoSize.value) / 100;
         const backgroundSize = size * logoPercent;
@@ -837,6 +896,7 @@ document.getElementById("downloadBtn")
         const center = size / 2;
 
         ctx.fillStyle = "#ffffff";
+
         ctx.fillRect(
             center - backgroundSize / 2,
             center - backgroundSize / 2,
@@ -862,12 +922,13 @@ document.getElementById("downloadBtn")
     }
 
     const link = document.createElement("a");
+
     link.download = "my-qr-code.png";
     link.href = output.toDataURL("image/png");
     link.click();
 });
 
-// Load first content form
+// Initialize
 renderFields();
 
 </script>
