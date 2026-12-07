@@ -165,6 +165,33 @@
   </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  
+<script>
+  const input = document.getElementById("qr-input");
+  const preview = document.querySelector(".preview");
+  const button = document.querySelector("button");
+
+  button.addEventListener("click", function () {
+    const text = input.value.trim();
+
+    if (!text) {
+      alert("Please enter a URL or text first.");
+      return;
+    }
+
+    preview.innerHTML = "";
+
+    new QRCode(preview, {
+      text: text,
+      width: 200,
+      height: 200,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  });
+</script>
+
 </body>
 </html>
 
