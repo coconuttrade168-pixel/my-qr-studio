@@ -9,9 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -33,9 +31,7 @@ header {
     font-weight: bold;
 }
 
-.header-inner span {
-    color: #2563eb;
-}
+.header-inner span { color: #2563eb; }
 
 .container {
     max-width: 1000px;
@@ -72,9 +68,7 @@ h1 {
     margin-bottom: 22px;
 }
 
-.field {
-    margin-bottom: 23px;
-}
+.field { margin-bottom: 23px; }
 
 label {
     display: block;
@@ -135,13 +129,9 @@ input, select {
     font-weight: bold;
 }
 
-.upload-button:hover {
-    background: #e2e8f0;
-}
+.upload-button:hover { background: #e2e8f0; }
 
-#logoInput {
-    display: none;
-}
+#logoInput { display: none; }
 
 #logoName {
     font-size: 12px;
@@ -160,9 +150,41 @@ input, select {
     font-size: 13px;
 }
 
-.preview-panel {
-    text-align: center;
+.logo-size-control {
+    display: none;
+    margin-top: 18px;
+    text-align: left;
 }
+
+.logo-size-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.logo-size-heading span:last-child {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+#logoSize {
+    width: 100%;
+    padding: 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.size-hints {
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.preview-panel { text-align: center; }
 
 .preview-area {
     min-height: 280px;
@@ -193,8 +215,8 @@ input, select {
 #logoOverlay {
     display: none;
     position: absolute;
-    width: 25%;
-    height: 25%;
+    width: 20%;
+    height: 20%;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -224,9 +246,7 @@ button {
     color: white;
 }
 
-.primary:hover {
-    background: #1d4ed8;
-}
+.primary:hover { background: #1d4ed8; }
 
 .secondary {
     width: 100%;
@@ -235,9 +255,7 @@ button {
     margin-top: 10px;
 }
 
-.secondary:hover {
-    background: #374151;
-}
+.secondary:hover { background: #374151; }
 
 .note {
     font-size: 12px;
@@ -254,17 +272,9 @@ footer {
 }
 
 @media (max-width: 700px) {
-    .main {
-        grid-template-columns: 1fr;
-    }
-
-    .container {
-        margin-top: 30px;
-    }
-
-    h1 {
-        font-size: 27px;
-    }
+    .main { grid-template-columns: 1fr; }
+    .container { margin-top: 30px; }
+    h1 { font-size: 27px; }
 }
 </style>
 </head>
@@ -286,7 +296,6 @@ footer {
 
     <div class="main">
 
-        <!-- LEFT: SETTINGS -->
         <section class="panel">
 
             <h2>Customize Your QR Code</h2>
@@ -351,6 +360,27 @@ footer {
                         Remove Logo
                     </button>
                 </div>
+
+                <div class="logo-size-control" id="logoSizeControl">
+                    <div class="logo-size-heading">
+                        <label for="logoSize">Logo Size</label>
+                        <span id="logoSizeValue">20%</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="logoSize"
+                        min="10"
+                        max="30"
+                        step="1"
+                        value="20"
+                    >
+
+                    <div class="size-hints">
+                        <span>Small</span>
+                        <span>Large</span>
+                    </div>
+                </div>
             </div>
 
             <div class="field">
@@ -370,7 +400,6 @@ footer {
 
         </section>
 
-        <!-- RIGHT: PREVIEW -->
         <section class="panel preview-panel">
 
             <h2>QR Code Preview</h2>
@@ -379,7 +408,6 @@ footer {
 
                 <div id="qrWrapper">
                     <div id="qrcode"></div>
-
                     <img id="logoOverlay" alt="Logo preview">
                 </div>
 
@@ -423,6 +451,9 @@ const logoName = document.getElementById("logoName");
 const removeLogo = document.getElementById("removeLogo");
 const placeholder = document.getElementById("placeholder");
 const qrWrapper = document.getElementById("qrWrapper");
+const logoSize = document.getElementById("logoSize");
+const logoSizeValue = document.getElementById("logoSizeValue");
+const logoSizeControl = document.getElementById("logoSizeControl");
 
 qrWrapper.style.display = "none";
 
@@ -436,7 +467,21 @@ document.querySelectorAll(".color-option").forEach(option => {
         this.classList.add("selected");
         qrColor = this.dataset.color;
 
+        if (qrGenerated) generateQR();
     });
+});
+
+// Update Logo size
+function updateLogoSize() {
+    const value = Number(logoSize.value);
+
+    logoSizeValue.textContent = value + "%";
+    logoOverlay.style.width = value + "%";
+    logoOverlay.style.height = value + "%";
+}
+
+logoSize.addEventListener("input", function() {
+    updateLogoSize();
 });
 
 // Upload Logo
@@ -471,6 +516,9 @@ logoInput.addEventListener("change", function() {
 
             logoName.textContent = file.name;
             removeLogo.style.display = "inline-block";
+            logoSizeControl.style.display = "block";
+
+            updateLogoSize();
         };
 
         image.onerror = function() {
@@ -492,6 +540,8 @@ removeLogo.addEventListener("click", function() {
 
     logoName.textContent = "No logo selected";
     removeLogo.style.display = "none";
+    logoSizeControl.style.display = "none";
+
     logoInput.value = "";
 
 });
@@ -546,7 +596,6 @@ document.getElementById("downloadBtn")
 
     const size = Number(qrSize.value);
 
-    // Create a temporary high-resolution QR Code
     const temp = document.createElement("div");
 
     new QRCode(temp, {
@@ -558,7 +607,6 @@ document.getElementById("downloadBtn")
         correctLevel: QRCode.CorrectLevel.H
     });
 
-    // Wait for QR Code to render
     await new Promise(resolve => setTimeout(resolve, 100));
 
     const sourceCanvas = temp.querySelector("canvas");
@@ -582,14 +630,17 @@ document.getElementById("downloadBtn")
     // Add Logo in the center
     if (logoImage) {
 
-        const backgroundSize = size * 0.25;
-        const logoSize = size * 0.19;
+        const logoPercent = Number(logoSize.value) / 100;
+
+        const backgroundSize = size * logoPercent;
+        const logoBoxSize = backgroundSize * 0.76;
 
         const center = size / 2;
 
         const backgroundX = center - backgroundSize / 2;
         const backgroundY = center - backgroundSize / 2;
 
+        // White background behind Logo
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(
             backgroundX,
@@ -598,10 +649,10 @@ document.getElementById("downloadBtn")
             backgroundSize
         );
 
-        // Keep original logo proportions
+        // Keep original Logo proportions
         const scale = Math.min(
-            logoSize / logoImage.width,
-            logoSize / logoImage.height
+            logoBoxSize / logoImage.width,
+            logoBoxSize / logoImage.height
         );
 
         const width = logoImage.width * scale;
