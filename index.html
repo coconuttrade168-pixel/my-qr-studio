@@ -267,6 +267,110 @@ button {
     line-height: 1.5;
 }
 
+/* History */
+
+.history-panel {
+    margin-top: 25px;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.history-heading h2 {
+    margin: 0;
+}
+
+.history-count {
+    color: #888;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 35px 10px;
+    color: #999;
+    font-size: 14px;
+}
+
+.history-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.history-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.history-type {
+    font-size: 12px;
+    color: #2563eb;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.history-content {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.history-time {
+    color: #999;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.history-actions {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.history-actions button {
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+.history-load {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.history-download {
+    background: #ecfdf5;
+    color: #15803d;
+}
+
+.history-delete {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.clear-history {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 10px 13px;
+    font-size: 12px;
+}
+
 footer {
     text-align: center;
     padding: 30px 15px;
@@ -278,6 +382,19 @@ footer {
     .main { grid-template-columns: 1fr; }
     .container { margin-top: 30px; }
     h1 { font-size: 27px; }
+
+    .history-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-actions {
+        width: 100%;
+    }
+
+    .history-actions button {
+        flex: 1;
+    }
 }
 </style>
 </head>
@@ -393,6 +510,37 @@ footer {
         </section>
 
     </div>
+
+    <!-- HISTORY SECTION -->
+
+    <section class="panel history-panel">
+
+        <div class="history-heading">
+            <div>
+                <h2>History</h2>
+                <div class="history-count" id="historyCount">
+                    0 saved QR Codes
+                </div>
+            </div>
+
+            <button class="clear-history" id="clearHistoryBtn">
+                Clear All
+            </button>
+        </div>
+
+        <div class="history-list" id="historyList">
+            <div class="history-empty">
+                No history yet. Generate your first QR Code!
+            </div>
+        </div>
+
+        <p class="note">
+            Your history is stored locally in this browser.
+            It is not synchronized between devices.
+        </p>
+
+    </section>
+
 </div>
 
 <footer>
@@ -403,10 +551,14 @@ footer {
 
 <script>
 
+const HISTORY_KEY = "my_qr_studio_history_v1";
+const MAX_HISTORY = 50;
+
 let qrColor = "#000000";
 let logoImage = null;
 let qrGenerated = false;
 let currentPayload = "";
+let currentHistoryId = null;
 
 const qrType = document.getElementById("qrType");
 const dynamicFields = document.getElementById("dynamicFields");
@@ -423,6 +575,10 @@ const logoSizeValue = document.getElementById("logoSizeValue");
 const logoSizeControl = document.getElementById("logoSizeControl");
 
 qrWrapper.style.display = "none";
+
+// ------------------------------
+// DYNAMIC INPUT FIELDS
+// ------------------------------
 
 function field(id, label, placeholderText, type = "text") {
     return `
@@ -529,6 +685,7 @@ function renderFields() {
     dynamicFields.innerHTML = html;
     qrGenerated = false;
     currentPayload = "";
+    currentHistoryId = null;
     qrContainer.innerHTML = "";
     qrWrapper.style.display = "none";
     placeholder.style.display = "block";
@@ -540,6 +697,10 @@ function getValue(id) {
     const element = document.getElementById(id);
     return element ? element.value.trim() : "";
 }
+
+// ------------------------------
+// CONTENT HELPERS
+// ------------------------------
 
 function escapeVCard(value) {
     return value.replace(/\\/g, "\\\\")
@@ -555,10 +716,13 @@ function escapeWifi(value) {
         .replace(/:/g, "\\:");
 }
 
+// ------------------------------
+// BUILD QR CONTENT
+// ------------------------------
+
 function buildPayload() {
     const type = qrType.value;
 
-    // Website
     if (type === "url") {
         let url = getValue("url");
 
@@ -571,7 +735,6 @@ function buildPayload() {
         return url;
     }
 
-    // Plain Text
     if (type === "text") {
         const text = document.getElementById("text").value;
 
@@ -582,7 +745,6 @@ function buildPayload() {
         return text;
     }
 
-    // Wi-Fi
     if (type === "wifi") {
         const ssid = getValue("ssid");
         const password = getValue("password");
@@ -597,7 +759,6 @@ function buildPayload() {
         return `WIFI:T:${security};S:${escapeWifi(ssid)};P:${escapeWifi(password)};;`;
     }
 
-    // Contact
     if (type === "contact") {
         const name = getValue("name");
         const company = getValue("company");
@@ -621,7 +782,6 @@ function buildPayload() {
         ].filter(Boolean).join("\n");
     }
 
-    // Email
     if (type === "email") {
         const email = getValue("emailTo");
 
@@ -640,7 +800,6 @@ function buildPayload() {
         return `mailto:${email}?${params.toString()}`;
     }
 
-    // Phone
     if (type === "phone") {
         const phone = getValue("phoneNumber");
 
@@ -649,7 +808,6 @@ function buildPayload() {
         return `tel:${phone}`;
     }
 
-    // Location
     if (type === "location") {
         const address = getValue("address");
 
@@ -661,7 +819,6 @@ function buildPayload() {
             encodeURIComponent(address);
     }
 
-    // Calendar Event
     if (type === "calendar") {
         const title = getValue("eventTitle");
         const start = getValue("eventStart");
@@ -707,7 +864,6 @@ function buildPayload() {
         ].filter(Boolean).join("\r\n");
     }
 
-    // Social Media
     if (type === "social") {
         let url = getValue("socialUrl");
 
@@ -725,20 +881,57 @@ function buildPayload() {
     throw new Error("Unsupported content type.");
 }
 
-// Color Selection
+// ------------------------------
+// HISTORY LABEL
+// ------------------------------
+
+function getHistoryLabel() {
+    const type = qrType.value;
+
+    const labels = {
+        url: getValue("url"),
+        text: getValue("text").replace(/\s+/g, " "),
+        wifi: "Wi-Fi: " + getValue("ssid"),
+        contact: getValue("name") || getValue("company") || getValue("phone"),
+        email: getValue("emailTo"),
+        phone: getValue("phoneNumber"),
+        location: getValue("address"),
+        calendar: getValue("eventTitle"),
+        social: getValue("platform") + ": " + getValue("socialUrl")
+    };
+
+    return labels[type] || "QR Code";
+}
+
+// ------------------------------
+// COLOR SELECTION
+// ------------------------------
+
+function selectColor(color) {
+    qrColor = color;
+
+    document.querySelectorAll(".color-option").forEach(option => {
+        option.classList.toggle(
+            "selected",
+            option.dataset.color === color
+        );
+    });
+}
+
 document.querySelectorAll(".color-option").forEach(option => {
     option.addEventListener("click", function() {
-        document.querySelectorAll(".color-option")
-            .forEach(item => item.classList.remove("selected"));
+        selectColor(this.dataset.color);
 
-        this.classList.add("selected");
-        qrColor = this.dataset.color;
-
-        if (qrGenerated) generateQR();
+        if (qrGenerated && currentPayload) {
+            generateQR(false, currentPayload, currentHistoryId);
+        }
     });
 });
 
-// Logo Size
+// ------------------------------
+// LOGO SIZE
+// ------------------------------
+
 function updateLogoSize() {
     const value = Number(logoSize.value);
 
@@ -747,9 +940,18 @@ function updateLogoSize() {
     logoOverlay.style.height = value + "%";
 }
 
-logoSize.addEventListener("input", updateLogoSize);
+logoSize.addEventListener("input", function() {
+    updateLogoSize();
 
-// Upload Logo
+    if (qrGenerated && currentPayload) {
+        generateQR(false, currentPayload, currentHistoryId);
+    }
+});
+
+// ------------------------------
+// UPLOAD LOGO
+// ------------------------------
+
 logoInput.addEventListener("change", function() {
     const file = this.files[0];
 
@@ -780,6 +982,10 @@ logoInput.addEventListener("change", function() {
             removeLogo.style.display = "inline-block";
             logoSizeControl.style.display = "block";
             updateLogoSize();
+
+            if (qrGenerated && currentPayload) {
+                generateQR(false, currentPayload, currentHistoryId);
+            }
         };
 
         image.onerror = function() {
@@ -792,7 +998,10 @@ logoInput.addEventListener("change", function() {
     reader.readAsDataURL(file);
 });
 
-// Remove Logo
+// ------------------------------
+// REMOVE LOGO
+// ------------------------------
+
 removeLogo.addEventListener("click", function() {
     logoImage = null;
     logoOverlay.style.display = "none";
@@ -801,14 +1010,24 @@ removeLogo.addEventListener("click", function() {
     removeLogo.style.display = "none";
     logoSizeControl.style.display = "none";
     logoInput.value = "";
+
+    if (qrGenerated && currentPayload) {
+        generateQR(false, currentPayload, currentHistoryId);
+    }
 });
 
-// Generate QR Code
-function generateQR() {
+// ------------------------------
+// QR CODE GENERATION
+// ------------------------------
+
+function generateQR(saveToHistory = false, payloadOverride = null, historyId = null) {
     let payload;
 
     try {
-        payload = buildPayload();
+        payload = payloadOverride !== null
+            ? payloadOverride
+            : buildPayload();
+
     } catch (error) {
         alert(error.message);
         return false;
@@ -827,9 +1046,21 @@ function generateQR() {
         });
 
         currentPayload = payload;
+        currentHistoryId = historyId;
         qrWrapper.style.display = "inline-block";
         placeholder.style.display = "none";
         qrGenerated = true;
+
+        if (saveToHistory) {
+            saveHistory({
+                type: qrType.value,
+                label: getHistoryLabel(),
+                payload: payload,
+                color: qrColor,
+                size: Number(qrSize.value),
+                time: new Date().toISOString()
+            });
+        }
 
         return true;
 
@@ -841,12 +1072,15 @@ function generateQR() {
 }
 
 document.getElementById("generateBtn")
-    .addEventListener("click", generateQR);
+    .addEventListener("click", function() {
+        generateQR(true);
+    });
 
-// Download PNG
-document.getElementById("downloadBtn")
-    .addEventListener("click", async function() {
+// ------------------------------
+// DOWNLOAD PNG
+// ------------------------------
 
+async function downloadCurrentQR() {
     if (!qrGenerated || !currentPayload) {
         alert("Please generate a QR Code first.");
         return;
@@ -888,7 +1122,6 @@ document.getElementById("downloadBtn")
     ctx.fillRect(0, 0, size, size);
     ctx.drawImage(sourceCanvas, 0, 0, size, size);
 
-    // Add Logo
     if (logoImage) {
         const logoPercent = Number(logoSize.value) / 100;
         const backgroundSize = size * logoPercent;
@@ -926,10 +1159,232 @@ document.getElementById("downloadBtn")
     link.download = "my-qr-code.png";
     link.href = output.toDataURL("image/png");
     link.click();
-});
+}
 
-// Initialize
+document.getElementById("downloadBtn")
+    .addEventListener("click", downloadCurrentQR);
+
+// ------------------------------
+// HISTORY: LOAD
+// ------------------------------
+
+function loadHistory() {
+    try {
+        const saved = localStorage.getItem(HISTORY_KEY);
+        const data = saved ? JSON.parse(saved) : [];
+
+        return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+        return [];
+    }
+}
+
+// ------------------------------
+// HISTORY: SAVE
+// ------------------------------
+
+function saveHistory(item) {
+    const history = loadHistory();
+
+    history.unshift({
+        id: Date.now().toString() + Math.random().toString(36).slice(2, 8),
+        ...item
+    });
+
+    const limitedHistory = history.slice(0, MAX_HISTORY);
+
+    try {
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(limitedHistory)
+        );
+
+        renderHistory();
+
+    } catch (error) {
+        alert("Unable to save history. Your browser storage may be full.");
+    }
+}
+
+// ------------------------------
+// HISTORY: DISPLAY
+// ------------------------------
+
+function renderHistory() {
+    const history = loadHistory();
+    const list = document.getElementById("historyList");
+    const count = document.getElementById("historyCount");
+
+    count.textContent = history.length + " saved QR Codes";
+
+    list.innerHTML = "";
+
+    if (history.length === 0) {
+        list.innerHTML = `
+            <div class="history-empty">
+                No history yet. Generate your first QR Code!
+            </div>
+        `;
+        return;
+    }
+
+    history.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const info = document.createElement("div");
+        info.className = "history-info";
+
+        const type = document.createElement("div");
+        type.className = "history-type";
+        type.textContent = (item.type || "QR Code").toUpperCase();
+
+        const content = document.createElement("div");
+        content.className = "history-content";
+        content.textContent = item.label || "QR Code";
+
+        const time = document.createElement("div");
+        time.className = "history-time";
+
+        const date = new Date(item.time);
+
+        time.textContent = isNaN(date.getTime())
+            ? ""
+            : date.toLocaleString();
+
+        info.append(type, content, time);
+
+        const actions = document.createElement("div");
+        actions.className = "history-actions";
+
+        const loadButton = document.createElement("button");
+        loadButton.className = "history-load";
+        loadButton.textContent = "Load";
+        loadButton.type = "button";
+
+        loadButton.addEventListener("click", function() {
+            loadHistoryItem(item);
+        });
+
+        const downloadButton = document.createElement("button");
+        downloadButton.className = "history-download";
+        downloadButton.textContent = "Download";
+        downloadButton.type = "button";
+
+        downloadButton.addEventListener("click", async function() {
+            await loadHistoryItem(item);
+            await downloadCurrentQR();
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "history-delete";
+        deleteButton.textContent = "Delete";
+        deleteButton.type = "button";
+
+        deleteButton.addEventListener("click", function() {
+            deleteHistoryItem(item.id);
+        });
+
+        actions.append(loadButton, downloadButton, deleteButton);
+        row.append(info, actions);
+        list.appendChild(row);
+    });
+}
+
+// ------------------------------
+// HISTORY: LOAD ITEM
+// ------------------------------
+
+async function loadHistoryItem(item) {
+    if (!item || !item.payload) return;
+
+    selectColor(item.color || "#000000");
+
+    qrSize.value = String(item.size || 600);
+
+    currentPayload = item.payload;
+    currentHistoryId = item.id;
+
+    qrContainer.innerHTML = "";
+
+    try {
+        new QRCode(qrContainer, {
+            text: item.payload,
+            width: 240,
+            height: 240,
+            colorDark: qrColor,
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        qrWrapper.style.display = "inline-block";
+        placeholder.style.display = "none";
+        qrGenerated = true;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+        alert("Unable to reload this QR Code.");
+        qrGenerated = false;
+    }
+}
+
+// ------------------------------
+// HISTORY: DELETE ITEM
+// ------------------------------
+
+function deleteHistoryItem(id) {
+    const updated = loadHistory().filter(item => item.id !== id);
+
+    try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+
+        if (currentHistoryId === id) {
+            currentHistoryId = null;
+        }
+
+        renderHistory();
+
+    } catch (error) {
+        alert("Unable to delete this record.");
+    }
+}
+
+// ------------------------------
+// HISTORY: CLEAR ALL
+// ------------------------------
+
+document.getElementById("clearHistoryBtn")
+    .addEventListener("click", function() {
+
+        const history = loadHistory();
+
+        if (history.length === 0) return;
+
+        const confirmed = confirm(
+            "Are you sure you want to delete all QR Code history?"
+        );
+
+        if (!confirmed) return;
+
+        localStorage.removeItem(HISTORY_KEY);
+
+        currentHistoryId = null;
+
+        renderHistory();
+    });
+
+// ------------------------------
+// INITIALIZE
+// ------------------------------
+
 renderFields();
+renderHistory();
+updateLogoSize();
 
 </script>
 
