@@ -9,7 +9,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -31,7 +33,9 @@ header {
     font-weight: bold;
 }
 
-.header-inner span { color: #2563eb; }
+.header-inner span {
+    color: #2563eb;
+}
 
 .container {
     max-width: 1000px;
@@ -39,7 +43,10 @@ header {
     padding: 0 20px;
 }
 
-h1 { font-size: 32px; margin-bottom: 10px; }
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
 
 .subtitle {
     color: #666;
@@ -65,7 +72,9 @@ h1 { font-size: 32px; margin-bottom: 10px; }
     margin-bottom: 22px;
 }
 
-.field { margin-bottom: 20px; }
+.field {
+    margin-bottom: 20px;
+}
 
 label {
     display: block;
@@ -74,7 +83,9 @@ label {
     margin-bottom: 9px;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
     width: 100%;
     padding: 12px;
     border: 1px solid #ddd;
@@ -133,7 +144,9 @@ textarea {
     font-weight: bold;
 }
 
-#logoInput { display: none; }
+#logoInput {
+    display: none;
+}
 
 #logoName {
     font-size: 12px;
@@ -182,7 +195,9 @@ textarea {
     margin-top: 6px;
 }
 
-.preview-panel { text-align: center; }
+.preview-panel {
+    text-align: center;
+}
 
 .preview-area {
     min-height: 280px;
@@ -204,7 +219,8 @@ textarea {
     padding: 10px;
 }
 
-#qrcode canvas, #qrcode img {
+#qrcode canvas,
+#qrcode img {
     display: block;
     max-width: 100%;
     height: auto;
@@ -244,7 +260,9 @@ button {
     color: white;
 }
 
-.primary:hover { background: #1d4ed8; }
+.primary:hover {
+    background: #1d4ed8;
+}
 
 .secondary {
     width: 100%;
@@ -379,9 +397,17 @@ footer {
 }
 
 @media (max-width: 700px) {
-    .main { grid-template-columns: 1fr; }
-    .container { margin-top: 30px; }
-    h1 { font-size: 27px; }
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin-top: 30px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
 
     .history-item {
         align-items: flex-start;
@@ -402,17 +428,22 @@ footer {
 <body>
 
 <header>
-    <div class="header-inner">My <span>QR</span> Studio</div>
+    <div class="header-inner">
+        My <span>QR</span> Studio
+    </div>
 </header>
 
 <div class="container">
 
     <h1>QR Code Generator</h1>
+
     <p class="subtitle">
         Convert different types of information into QR Codes.
     </p>
 
     <div class="main">
+
+        <!-- CREATE QR CODE -->
 
         <section class="panel">
 
@@ -420,9 +451,9 @@ footer {
 
             <div class="field">
                 <label for="qrType">Choose Content Type</label>
+
                 <select id="qrType">
                     <option value="url">Website</option>
-                    <option value="text">Text</option>
                     <option value="wifi">Wi-Fi</option>
                     <option value="contact">Contact</option>
                     <option value="email">Email</option>
@@ -435,53 +466,115 @@ footer {
 
             <div id="dynamicFields"></div>
 
+            <!-- QR COLOR -->
+
             <div class="field">
                 <label>QR Code Color</label>
+
                 <div class="colors">
-                    <div class="color-option selected" style="background:#000000" data-color="#000000"></div>
-                    <div class="color-option" style="background:#1D4ED8" data-color="#1D4ED8"></div>
-                    <div class="color-option" style="background:#DC2626" data-color="#DC2626"></div>
-                    <div class="color-option" style="background:#15803D" data-color="#15803D"></div>
-                    <div class="color-option" style="background:#7E22CE" data-color="#7E22CE"></div>
+                    <div class="color-option selected"
+                         style="background:#000000"
+                         data-color="#000000"></div>
+
+                    <div class="color-option"
+                         style="background:#1D4ED8"
+                         data-color="#1D4ED8"></div>
+
+                    <div class="color-option"
+                         style="background:#DC2626"
+                         data-color="#DC2626"></div>
+
+                    <div class="color-option"
+                         style="background:#15803D"
+                         data-color="#15803D"></div>
+
+                    <div class="color-option"
+                         style="background:#7E22CE"
+                         data-color="#7E22CE"></div>
                 </div>
             </div>
 
+            <!-- COMPANY LOGO -->
+
             <div class="field">
+
                 <label>Company Logo</label>
+
                 <div class="upload-box">
+
                     <p>Upload your company logo</p>
-                    <label for="logoInput" class="upload-button">Choose Logo</label>
-                    <input type="file" id="logoInput" accept="image/png,image/jpeg">
-                    <div id="logoName">No logo selected</div>
-                    <button type="button" class="remove-logo" id="removeLogo">Remove Logo</button>
+
+                    <label for="logoInput" class="upload-button">
+                        Choose Logo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="logoInput"
+                        accept="image/png,image/jpeg"
+                    >
+
+                    <div id="logoName">
+                        No logo selected
+                    </div>
+
+                    <button
+                        type="button"
+                        class="remove-logo"
+                        id="removeLogo"
+                    >
+                        Remove Logo
+                    </button>
+
                 </div>
 
                 <div class="logo-size-control" id="logoSizeControl">
+
                     <div class="logo-size-heading">
                         <label for="logoSize">Logo Size</label>
                         <span id="logoSizeValue">20%</span>
                     </div>
-                    <input type="range" id="logoSize" min="10" max="30" step="1" value="20">
+
+                    <input
+                        type="range"
+                        id="logoSize"
+                        min="10"
+                        max="30"
+                        step="1"
+                        value="20"
+                    >
+
                     <div class="size-hints">
                         <span>Small</span>
                         <span>Large</span>
                     </div>
+
                 </div>
+
             </div>
 
+            <!-- DOWNLOAD SIZE -->
+
             <div class="field">
+
                 <label for="qrSize">Download Size</label>
+
                 <select id="qrSize">
                     <option value="300">300 × 300 px</option>
                     <option value="600" selected>600 × 600 px</option>
                     <option value="1200">1200 × 1200 px</option>
                     <option value="2000">2000 × 2000 px</option>
                 </select>
+
             </div>
 
-            <button class="primary" id="generateBtn">Generate QR Code</button>
+            <button class="primary" id="generateBtn">
+                Generate QR Code
+            </button>
 
         </section>
+
+        <!-- PREVIEW -->
 
         <section class="panel preview-panel">
 
@@ -490,8 +583,11 @@ footer {
             <div class="preview-area">
 
                 <div id="qrWrapper">
+
                     <div id="qrcode"></div>
+
                     <img id="logoOverlay" alt="Logo preview">
+
                 </div>
 
                 <div class="placeholder" id="placeholder">
@@ -500,7 +596,9 @@ footer {
 
             </div>
 
-            <button class="secondary" id="downloadBtn">Download PNG</button>
+            <button class="secondary" id="downloadBtn">
+                Download PNG
+            </button>
 
             <p class="note">
                 Your QR Code is generated in your browser.
@@ -511,13 +609,15 @@ footer {
 
     </div>
 
-    <!-- HISTORY SECTION -->
+    <!-- HISTORY -->
 
     <section class="panel history-panel">
 
         <div class="history-heading">
+
             <div>
                 <h2>History</h2>
+
                 <div class="history-count" id="historyCount">
                     0 saved QR Codes
                 </div>
@@ -526,12 +626,15 @@ footer {
             <button class="clear-history" id="clearHistoryBtn">
                 Clear All
             </button>
+
         </div>
 
         <div class="history-list" id="historyList">
+
             <div class="history-empty">
                 No history yet. Generate your first QR Code!
             </div>
+
         </div>
 
         <p class="note">
@@ -551,6 +654,10 @@ footer {
 
 <script>
 
+// ------------------------------
+// GLOBAL SETTINGS
+// ------------------------------
+
 const HISTORY_KEY = "my_qr_studio_history_v1";
 const MAX_HISTORY = 50;
 
@@ -564,17 +671,20 @@ const qrType = document.getElementById("qrType");
 const dynamicFields = document.getElementById("dynamicFields");
 const qrSize = document.getElementById("qrSize");
 const qrContainer = document.getElementById("qrcode");
+
 const logoInput = document.getElementById("logoInput");
 const logoOverlay = document.getElementById("logoOverlay");
 const logoName = document.getElementById("logoName");
 const removeLogo = document.getElementById("removeLogo");
 const placeholder = document.getElementById("placeholder");
 const qrWrapper = document.getElementById("qrWrapper");
+
 const logoSize = document.getElementById("logoSize");
 const logoSizeValue = document.getElementById("logoSizeValue");
 const logoSizeControl = document.getElementById("logoSizeControl");
 
 qrWrapper.style.display = "none";
+
 
 // ------------------------------
 // DYNAMIC INPUT FIELDS
@@ -584,7 +694,11 @@ function field(id, label, placeholderText, type = "text") {
     return `
         <div class="field">
             <label for="${id}">${label}</label>
-            <input id="${id}" type="${type}" placeholder="${placeholderText}">
+            <input
+                id="${id}"
+                type="${type}"
+                placeholder="${placeholderText}"
+            >
         </div>
     `;
 }
@@ -593,40 +707,42 @@ function area(id, label, placeholderText) {
     return `
         <div class="field">
             <label for="${id}">${label}</label>
-            <textarea id="${id}" placeholder="${placeholderText}"></textarea>
+            <textarea
+                id="${id}"
+                placeholder="${placeholderText}"
+            ></textarea>
         </div>
     `;
 }
 
 function renderFields() {
+
     const type = qrType.value;
     let html = "";
 
     if (type === "url") {
-        html = field("url", "Website URL", "https://example.com");
-    }
-
-    if (type === "text") {
-        html =
-            area("text", "Enter Your Text", "Enter your message here...") +
-            `<p class="help-text">
-                Plain Text QR Code. Supports Chinese, English, numbers and multiple lines.
-                The QR Code stores your text directly, not a Google search URL.
-            </p>`;
+        html = field(
+            "url",
+            "Website URL",
+            "https://example.com"
+        );
     }
 
     if (type === "wifi") {
         html =
             field("ssid", "Wi-Fi Name", "Your Wi-Fi name") +
             field("password", "Wi-Fi Password", "Your password") +
-            `<div class="field">
-                <label for="security">Security</label>
-                <select id="security">
-                    <option value="WPA">WPA / WPA2 / WPA3</option>
-                    <option value="WEP">WEP</option>
-                    <option value="nopass">No Password</option>
-                </select>
-            </div>`;
+            `
+                <div class="field">
+                    <label for="security">Security</label>
+
+                    <select id="security">
+                        <option value="WPA">WPA / WPA2 / WPA3</option>
+                        <option value="WEP">WEP</option>
+                        <option value="nopass">No Password</option>
+                    </select>
+                </div>
+            `;
     }
 
     if (type === "contact") {
@@ -646,16 +762,27 @@ function renderFields() {
     }
 
     if (type === "phone") {
-        html = field("phoneNumber", "Phone Number", "+1234567890", "tel");
+        html = field(
+            "phoneNumber",
+            "Phone Number",
+            "+1234567890",
+            "tel"
+        );
     }
 
     if (type === "location") {
         html =
-            field("address", "Enter Address or Place", "e.g. Times Square, New York") +
-            `<p class="help-text">
-                Enter a street address, city, landmark or business name.
-                Scanning the QR Code will open Google Maps.
-            </p>`;
+            field(
+                "address",
+                "Enter Address or Place",
+                "e.g. Times Square, New York"
+            ) +
+            `
+                <p class="help-text">
+                    Enter a street address, city, landmark or business name.
+                    Scanning the QR Code will open Google Maps.
+                </p>
+            `;
     }
 
     if (type === "calendar") {
@@ -668,24 +795,29 @@ function renderFields() {
 
     if (type === "social") {
         html =
-            `<div class="field">
-                <label for="platform">Platform</label>
-                <select id="platform">
-                    <option>Instagram</option>
-                    <option>Facebook</option>
-                    <option>TikTok</option>
-                    <option>YouTube</option>
-                    <option>LinkedIn</option>
-                    <option>Other</option>
-                </select>
-            </div>` +
+            `
+                <div class="field">
+                    <label for="platform">Platform</label>
+
+                    <select id="platform">
+                        <option>Instagram</option>
+                        <option>Facebook</option>
+                        <option>TikTok</option>
+                        <option>YouTube</option>
+                        <option>LinkedIn</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            ` +
             field("socialUrl", "Profile URL", "https://...");
     }
 
     dynamicFields.innerHTML = html;
+
     qrGenerated = false;
     currentPayload = "";
     currentHistoryId = null;
+
     qrContainer.innerHTML = "";
     qrWrapper.style.display = "none";
     placeholder.style.display = "block";
@@ -693,40 +825,54 @@ function renderFields() {
 
 qrType.addEventListener("change", renderFields);
 
+
+// ------------------------------
+// GET INPUT VALUE
+// ------------------------------
+
 function getValue(id) {
     const element = document.getElementById(id);
+
     return element ? element.value.trim() : "";
 }
+
 
 // ------------------------------
 // CONTENT HELPERS
 // ------------------------------
 
 function escapeVCard(value) {
-    return value.replace(/\\/g, "\\\\")
+    return value
+        .replace(/\\/g, "\\\\")
         .replace(/\n/g, "\\n")
         .replace(/,/g, "\\,")
         .replace(/;/g, "\\;");
 }
 
 function escapeWifi(value) {
-    return value.replace(/\\/g, "\\\\")
+    return value
+        .replace(/\\/g, "\\\\")
         .replace(/;/g, "\\;")
         .replace(/,/g, "\\,")
         .replace(/:/g, "\\:");
 }
+
 
 // ------------------------------
 // BUILD QR CONTENT
 // ------------------------------
 
 function buildPayload() {
+
     const type = qrType.value;
 
     if (type === "url") {
+
         let url = getValue("url");
 
-        if (!url) throw new Error("Please enter a website URL.");
+        if (!url) {
+            throw new Error("Please enter a website URL.");
+        }
 
         if (!/^https?:\/\//i.test(url)) {
             url = "https://" + url;
@@ -735,22 +881,15 @@ function buildPayload() {
         return url;
     }
 
-    if (type === "text") {
-        const text = document.getElementById("text").value;
-
-        if (!text.trim()) {
-            throw new Error("Please enter some text.");
-        }
-
-        return text;
-    }
-
     if (type === "wifi") {
+
         const ssid = getValue("ssid");
         const password = getValue("password");
         const security = getValue("security");
 
-        if (!ssid) throw new Error("Please enter your Wi-Fi name.");
+        if (!ssid) {
+            throw new Error("Please enter your Wi-Fi name.");
+        }
 
         if (security !== "nopass" && !password) {
             throw new Error("Please enter your Wi-Fi password.");
@@ -760,6 +899,7 @@ function buildPayload() {
     }
 
     if (type === "contact") {
+
         const name = getValue("name");
         const company = getValue("company");
         const phone = getValue("phone");
@@ -767,7 +907,9 @@ function buildPayload() {
         const website = getValue("website");
 
         if (!name && !phone && !email) {
-            throw new Error("Please enter a name, phone number, or email.");
+            throw new Error(
+                "Please enter a name, phone number, or email."
+            );
         }
 
         return [
@@ -783,9 +925,12 @@ function buildPayload() {
     }
 
     if (type === "email") {
+
         const email = getValue("emailTo");
 
-        if (!email) throw new Error("Please enter an email address.");
+        if (!email) {
+            throw new Error("Please enter an email address.");
+        }
 
         const params = new URLSearchParams();
 
@@ -801,14 +946,18 @@ function buildPayload() {
     }
 
     if (type === "phone") {
+
         const phone = getValue("phoneNumber");
 
-        if (!phone) throw new Error("Please enter a phone number.");
+        if (!phone) {
+            throw new Error("Please enter a phone number.");
+        }
 
         return `tel:${phone}`;
     }
 
     if (type === "location") {
+
         const address = getValue("address");
 
         if (!address) {
@@ -820,22 +969,29 @@ function buildPayload() {
     }
 
     if (type === "calendar") {
+
         const title = getValue("eventTitle");
         const start = getValue("eventStart");
         const end = getValue("eventEnd");
         const location = getValue("eventLocation");
 
         if (!title || !start || !end) {
-            throw new Error("Please enter the event title, start time, and end time.");
+            throw new Error(
+                "Please enter the event title, start time, and end time."
+            );
         }
 
         const startDate = new Date(start);
         const endDate = new Date(end);
 
-        if (isNaN(startDate.getTime()) ||
+        if (
+            isNaN(startDate.getTime()) ||
             isNaN(endDate.getTime()) ||
-            endDate <= startDate) {
-            throw new Error("Please check the event dates and times.");
+            endDate <= startDate
+        ) {
+            throw new Error(
+                "Please check the event dates and times."
+            );
         }
 
         function formatDate(date) {
@@ -845,7 +1001,8 @@ function buildPayload() {
         }
 
         function escapeEvent(value) {
-            return value.replace(/\\/g, "\\\\")
+            return value
+                .replace(/\\/g, "\\\\")
                 .replace(/\n/g, "\\n")
                 .replace(/,/g, "\\,")
                 .replace(/;/g, "\\;");
@@ -865,10 +1022,13 @@ function buildPayload() {
     }
 
     if (type === "social") {
+
         let url = getValue("socialUrl");
 
         if (!url) {
-            throw new Error("Please enter your social media profile URL.");
+            throw new Error(
+                "Please enter your social media profile URL."
+            );
         }
 
         if (!/^https?:\/\//i.test(url)) {
@@ -881,18 +1041,21 @@ function buildPayload() {
     throw new Error("Unsupported content type.");
 }
 
+
 // ------------------------------
 // HISTORY LABEL
 // ------------------------------
 
 function getHistoryLabel() {
+
     const type = qrType.value;
 
     const labels = {
         url: getValue("url"),
-        text: getValue("text").replace(/\s+/g, " "),
         wifi: "Wi-Fi: " + getValue("ssid"),
-        contact: getValue("name") || getValue("company") || getValue("phone"),
+        contact: getValue("name") ||
+                 getValue("company") ||
+                 getValue("phone"),
         email: getValue("emailTo"),
         phone: getValue("phoneNumber"),
         location: getValue("address"),
@@ -903,56 +1066,71 @@ function getHistoryLabel() {
     return labels[type] || "QR Code";
 }
 
+
 // ------------------------------
 // COLOR SELECTION
 // ------------------------------
 
 function selectColor(color) {
+
     qrColor = color;
 
     document.querySelectorAll(".color-option").forEach(option => {
+
         option.classList.toggle(
             "selected",
             option.dataset.color === color
         );
+
     });
 }
 
 document.querySelectorAll(".color-option").forEach(option => {
+
     option.addEventListener("click", function() {
+
         selectColor(this.dataset.color);
 
         if (qrGenerated && currentPayload) {
             generateQR(false, currentPayload, currentHistoryId);
         }
+
     });
+
 });
+
 
 // ------------------------------
 // LOGO SIZE
 // ------------------------------
 
 function updateLogoSize() {
+
     const value = Number(logoSize.value);
 
     logoSizeValue.textContent = value + "%";
+
     logoOverlay.style.width = value + "%";
     logoOverlay.style.height = value + "%";
 }
 
 logoSize.addEventListener("input", function() {
+
     updateLogoSize();
 
     if (qrGenerated && currentPayload) {
         generateQR(false, currentPayload, currentHistoryId);
     }
+
 });
+
 
 // ------------------------------
 // UPLOAD LOGO
 // ------------------------------
 
 logoInput.addEventListener("change", function() {
+
     const file = this.files[0];
 
     if (!file) return;
@@ -972,20 +1150,27 @@ logoInput.addEventListener("change", function() {
     const reader = new FileReader();
 
     reader.onload = function(event) {
+
         const image = new Image();
 
         image.onload = function() {
+
             logoImage = image;
+
             logoOverlay.src = event.target.result;
             logoOverlay.style.display = "block";
+
             logoName.textContent = file.name;
+
             removeLogo.style.display = "inline-block";
             logoSizeControl.style.display = "block";
+
             updateLogoSize();
 
             if (qrGenerated && currentPayload) {
                 generateQR(false, currentPayload, currentHistoryId);
             }
+
         };
 
         image.onerror = function() {
@@ -996,111 +1181,161 @@ logoInput.addEventListener("change", function() {
     };
 
     reader.readAsDataURL(file);
+
 });
+
 
 // ------------------------------
 // REMOVE LOGO
 // ------------------------------
 
 removeLogo.addEventListener("click", function() {
+
     logoImage = null;
+
     logoOverlay.style.display = "none";
     logoOverlay.src = "";
+
     logoName.textContent = "No logo selected";
+
     removeLogo.style.display = "none";
     logoSizeControl.style.display = "none";
+
     logoInput.value = "";
 
     if (qrGenerated && currentPayload) {
         generateQR(false, currentPayload, currentHistoryId);
     }
+
 });
+
 
 // ------------------------------
 // QR CODE GENERATION
 // ------------------------------
 
-function generateQR(saveToHistory = false, payloadOverride = null, historyId = null) {
+function generateQR(
+    saveToHistory = false,
+    payloadOverride = null,
+    historyId = null
+) {
+
     let payload;
 
     try {
+
         payload = payloadOverride !== null
             ? payloadOverride
             : buildPayload();
 
     } catch (error) {
+
         alert(error.message);
         return false;
+
     }
 
     try {
+
         qrContainer.innerHTML = "";
 
         new QRCode(qrContainer, {
+
             text: payload,
             width: 240,
             height: 240,
             colorDark: qrColor,
             colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.H
+
+            correctLevel: logoImage
+                ? QRCode.CorrectLevel.H
+                : QRCode.CorrectLevel.M
+
         });
 
         currentPayload = payload;
         currentHistoryId = historyId;
+
         qrWrapper.style.display = "inline-block";
         placeholder.style.display = "none";
+
         qrGenerated = true;
 
         if (saveToHistory) {
+
             saveHistory({
+
                 type: qrType.value,
                 label: getHistoryLabel(),
                 payload: payload,
                 color: qrColor,
                 size: Number(qrSize.value),
                 time: new Date().toISOString()
+
             });
+
         }
 
         return true;
 
     } catch (error) {
-        alert("Unable to generate this QR Code. Please shorten the content.");
+
+        alert(
+            "Unable to generate this QR Code. Please shorten the content."
+        );
+
         qrGenerated = false;
+
         return false;
     }
 }
 
+
 document.getElementById("generateBtn")
     .addEventListener("click", function() {
+
         generateQR(true);
+
     });
+
 
 // ------------------------------
 // DOWNLOAD PNG
 // ------------------------------
 
 async function downloadCurrentQR() {
+
     if (!qrGenerated || !currentPayload) {
+
         alert("Please generate a QR Code first.");
         return;
+
     }
 
     const size = Number(qrSize.value);
     const temp = document.createElement("div");
 
     try {
+
         new QRCode(temp, {
+
             text: currentPayload,
             width: size,
             height: size,
             colorDark: qrColor,
             colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.H
+
+            correctLevel: logoImage
+                ? QRCode.CorrectLevel.H
+                : QRCode.CorrectLevel.M
+
         });
+
     } catch (error) {
+
         alert("Unable to generate this QR Code.");
         return;
+
     }
 
     await new Promise(resolve => setTimeout(resolve, 150));
@@ -1108,11 +1343,16 @@ async function downloadCurrentQR() {
     const sourceCanvas = temp.querySelector("canvas");
 
     if (!sourceCanvas) {
-        alert("Unable to generate the QR Code. Please try again.");
+
+        alert(
+            "Unable to generate the QR Code. Please try again."
+        );
+
         return;
     }
 
     const output = document.createElement("canvas");
+
     output.width = size;
     output.height = size;
 
@@ -1120,12 +1360,24 @@ async function downloadCurrentQR() {
 
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, size, size);
-    ctx.drawImage(sourceCanvas, 0, 0, size, size);
+
+    ctx.drawImage(
+        sourceCanvas,
+        0,
+        0,
+        size,
+        size
+    );
+
+    // Add Logo
 
     if (logoImage) {
+
         const logoPercent = Number(logoSize.value) / 100;
+
         const backgroundSize = size * logoPercent;
         const logoBoxSize = backgroundSize * 0.76;
+
         const center = size / 2;
 
         ctx.fillStyle = "#ffffff";
@@ -1158,43 +1410,56 @@ async function downloadCurrentQR() {
 
     link.download = "my-qr-code.png";
     link.href = output.toDataURL("image/png");
+
     link.click();
 }
 
 document.getElementById("downloadBtn")
     .addEventListener("click", downloadCurrentQR);
 
+
 // ------------------------------
-// HISTORY: LOAD
+// HISTORY: LOAD DATA
 // ------------------------------
 
 function loadHistory() {
+
     try {
+
         const saved = localStorage.getItem(HISTORY_KEY);
         const data = saved ? JSON.parse(saved) : [];
 
         return Array.isArray(data) ? data : [];
 
     } catch (error) {
+
         return [];
+
     }
 }
+
 
 // ------------------------------
 // HISTORY: SAVE
 // ------------------------------
 
 function saveHistory(item) {
+
     const history = loadHistory();
 
     history.unshift({
-        id: Date.now().toString() + Math.random().toString(36).slice(2, 8),
+
+        id: Date.now().toString() +
+            Math.random().toString(36).slice(2, 8),
+
         ...item
+
     });
 
     const limitedHistory = history.slice(0, MAX_HISTORY);
 
     try {
+
         localStorage.setItem(
             HISTORY_KEY,
             JSON.stringify(limitedHistory)
@@ -1203,16 +1468,23 @@ function saveHistory(item) {
         renderHistory();
 
     } catch (error) {
-        alert("Unable to save history. Your browser storage may be full.");
+
+        alert(
+            "Unable to save history. Your browser storage may be full."
+        );
+
     }
 }
+
 
 // ------------------------------
 // HISTORY: DISPLAY
 // ------------------------------
 
 function renderHistory() {
+
     const history = loadHistory();
+
     const list = document.getElementById("historyList");
     const count = document.getElementById("historyCount");
 
@@ -1221,15 +1493,18 @@ function renderHistory() {
     list.innerHTML = "";
 
     if (history.length === 0) {
+
         list.innerHTML = `
             <div class="history-empty">
                 No history yet. Generate your first QR Code!
             </div>
         `;
+
         return;
     }
 
     history.forEach(item => {
+
         const row = document.createElement("div");
         row.className = "history-item";
 
@@ -1258,45 +1533,71 @@ function renderHistory() {
         const actions = document.createElement("div");
         actions.className = "history-actions";
 
+        // Load Button
+
         const loadButton = document.createElement("button");
+
         loadButton.className = "history-load";
         loadButton.textContent = "Load";
         loadButton.type = "button";
 
         loadButton.addEventListener("click", function() {
+
             loadHistoryItem(item);
+
         });
 
+        // Download Button
+
         const downloadButton = document.createElement("button");
+
         downloadButton.className = "history-download";
         downloadButton.textContent = "Download";
         downloadButton.type = "button";
 
         downloadButton.addEventListener("click", async function() {
-            await loadHistoryItem(item);
+
+            loadHistoryItem(item);
+
             await downloadCurrentQR();
+
         });
 
+        // Delete Button
+
         const deleteButton = document.createElement("button");
+
         deleteButton.className = "history-delete";
         deleteButton.textContent = "Delete";
         deleteButton.type = "button";
 
         deleteButton.addEventListener("click", function() {
+
             deleteHistoryItem(item.id);
+
         });
 
-        actions.append(loadButton, downloadButton, deleteButton);
+        actions.append(
+            loadButton,
+            downloadButton,
+            deleteButton
+        );
+
         row.append(info, actions);
+
         list.appendChild(row);
+
     });
+
 }
+
 
 // ------------------------------
 // HISTORY: LOAD ITEM
 // ------------------------------
 
-async function loadHistoryItem(item) {
+function loadHistoryItem(item) {
+
     if (!item || !item.payload) return;
 
     selectColor(item.color || "#000000");
@@ -1309,17 +1610,22 @@ async function loadHistoryItem(item) {
     qrContainer.innerHTML = "";
 
     try {
+
         new QRCode(qrContainer, {
+
             text: item.payload,
             width: 240,
             height: 240,
             colorDark: qrColor,
             colorLight: "#ffffff",
+
             correctLevel: QRCode.CorrectLevel.H
+
         });
 
         qrWrapper.style.display = "inline-block";
         placeholder.style.display = "none";
+
         qrGenerated = true;
 
         window.scrollTo({
@@ -1328,20 +1634,30 @@ async function loadHistoryItem(item) {
         });
 
     } catch (error) {
+
         alert("Unable to reload this QR Code.");
+
         qrGenerated = false;
+
     }
+
 }
+
 
 // ------------------------------
 // HISTORY: DELETE ITEM
 // ------------------------------
 
 function deleteHistoryItem(id) {
+
     const updated = loadHistory().filter(item => item.id !== id);
 
     try {
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(updated)
+        );
 
         if (currentHistoryId === id) {
             currentHistoryId = null;
@@ -1350,9 +1666,13 @@ function deleteHistoryItem(id) {
         renderHistory();
 
     } catch (error) {
+
         alert("Unable to delete this record.");
+
     }
+
 }
+
 
 // ------------------------------
 // HISTORY: CLEAR ALL
@@ -1376,7 +1696,9 @@ document.getElementById("clearHistoryBtn")
         currentHistoryId = null;
 
         renderHistory();
+
     });
+
 
 // ------------------------------
 // INITIALIZE
