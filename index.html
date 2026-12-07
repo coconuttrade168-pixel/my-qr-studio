@@ -4,8 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My QR Studio</title>
-  <meta name="description" content="Create beautiful QR codes with My QR Studio.">
+
+  <title>My QR Studio | QR Code Generator</title>
+  <meta name="description" content="Create, customize and download beautiful QR codes with My QR Studio.">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -32,27 +36,25 @@
       color: #111827;
     }
 
-    .logo span {
-      color: #64748b;
-      font-weight: normal;
+    main {
+      max-width: 900px;
+      margin: 55px auto;
+      padding: 0 20px;
     }
 
-    main {
-      max-width: 850px;
-      margin: 70px auto;
-      padding: 0 20px;
+    .hero {
       text-align: center;
+      margin-bottom: 35px;
     }
 
     h1 {
-      font-size: 42px;
+      font-size: 40px;
       margin-bottom: 14px;
     }
 
     .subtitle {
       color: #64748b;
-      font-size: 17px;
-      margin-bottom: 38px;
+      font-size: 16px;
     }
 
     .studio {
@@ -60,17 +62,22 @@
       border: 1px solid #e5e7eb;
       border-radius: 16px;
       padding: 32px;
-      text-align: left;
       box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 18px;
     }
 
     label {
       display: block;
       font-weight: bold;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
+      font-size: 14px;
     }
 
-    input {
+    input[type="text"] {
       width: 100%;
       padding: 14px;
       border: 1px solid #cbd5e1;
@@ -79,20 +86,74 @@
       outline: none;
     }
 
-    input:focus {
+    input[type="text"]:focus {
       border-color: #64748b;
     }
 
+    .settings {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .setting {
+      min-width: 0;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 43px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px;
+      background: white;
+      cursor: pointer;
+    }
+
+    select {
+      width: 100%;
+      height: 43px;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      font-size: 14px;
+    }
+
+    .preview-section {
+      margin-top: 30px;
+      text-align: center;
+    }
+
     .preview {
-      margin: 28px auto;
-      min-height: 190px;
+      min-height: 260px;
       display: flex;
       justify-content: center;
       align-items: center;
       background: #f8fafc;
       border: 1px dashed #cbd5e1;
       border-radius: 12px;
+      padding: 20px;
+      overflow: auto;
+    }
+
+    .preview canvas,
+    .preview img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .placeholder {
       color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
     }
 
     button {
@@ -102,12 +163,32 @@
       border-radius: 8px;
       background: #111827;
       color: white;
-      font-size: 16px;
+      font-size: 15px;
+      font-weight: bold;
       cursor: pointer;
+      transition: 0.2s;
     }
 
     button:hover {
-      background: #334155;
+      opacity: 0.85;
+    }
+
+    .download-btn {
+      background: #16a34a;
+    }
+
+    .download-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      opacity: 1;
+    }
+
+    .message {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #64748b;
+      text-align: center;
+      min-height: 18px;
     }
 
     footer {
@@ -118,12 +199,24 @@
     }
 
     @media (max-width: 600px) {
+      main {
+        margin: 35px auto;
+      }
+
       h1 {
-        font-size: 32px;
+        font-size: 30px;
       }
 
       .studio {
         padding: 22px;
+      }
+
+      .settings {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -132,16 +225,22 @@
 <body>
 
   <header>
-    <div class="logo">My QR Studio <span>®</span></div>
+    <div class="logo">My QR Studio</div>
   </header>
 
   <main>
-    <h1>Create Your QR Code</h1>
-    <p class="subtitle">
-      A simple and modern QR Code Generator.
-    </p>
+
+    <section class="hero">
+      <h1>Create Your QR Code</h1>
+      <p class="subtitle">
+        Create, customize and download your QR Code.
+      </p>
+    </section>
 
     <section class="studio">
+
+      <h2 class="section-title">QR Code Generator</h2>
+
       <label for="qr-input">Enter your URL or text</label>
 
       <input
@@ -150,48 +249,153 @@
         placeholder="https://example.com"
       >
 
-      <div class="preview">
-        Your QR Code will appear here
+      <div class="settings">
+
+        <div class="setting">
+          <label for="qr-color">QR Code Color</label>
+          <input type="color" id="qr-color" value="#000000">
+        </div>
+
+        <div class="setting">
+          <label for="bg-color">Background Color</label>
+          <input type="color" id="bg-color" value="#ffffff">
+        </div>
+
+        <div class="setting">
+          <label for="qr-size">Image Size</label>
+          <select id="qr-size">
+            <option value="300">300 × 300 px</option>
+            <option value="600" selected>600 × 600 px</option>
+            <option value="1200">1200 × 1200 px</option>
+            <option value="2000">2000 × 2000 px</option>
+          </select>
+        </div>
+
       </div>
 
-      <button type="button">
-        Generate QR Code
-      </button>
+      <div class="preview-section">
+        <label>QR Code Preview</label>
+
+        <div class="preview" id="qr-preview">
+          <span class="placeholder">
+            Your QR Code will appear here
+          </span>
+        </div>
+      </div>
+
+      <div class="actions">
+
+        <button type="button" id="generate-btn">
+          Generate QR Code
+        </button>
+
+        <button type="button" id="download-btn" class="download-btn" disabled>
+          Download PNG
+        </button>
+
+      </div>
+
+      <p class="message" id="message"></p>
+
     </section>
+
   </main>
 
   <footer>
     Developed by Coconut Trade Inc.
   </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  
-<script>
-  const input = document.getElementById("qr-input");
-  const preview = document.querySelector(".preview");
-  const button = document.querySelector("button");
+  <script>
+    const input = document.getElementById("qr-input");
+    const preview = document.getElementById("qr-preview");
+    const generateButton = document.getElementById("generate-btn");
+    const downloadButton = document.getElementById("download-btn");
+    const qrColor = document.getElementById("qr-color");
+    const bgColor = document.getElementById("bg-color");
+    const qrSize = document.getElementById("qr-size");
+    const message = document.getElementById("message");
 
-  button.addEventListener("click", function () {
-    const text = input.value.trim();
+    let qrGenerated = false;
 
-    if (!text) {
-      alert("Please enter a URL or text first.");
-      return;
+    function generateQR() {
+      const text = input.value.trim();
+
+      if (!text) {
+        message.textContent = "Please enter a URL or text first.";
+        qrGenerated = false;
+        downloadButton.disabled = true;
+        return;
+      }
+
+      if (typeof QRCode === "undefined") {
+        message.textContent = "QR Code library failed to load. Please refresh the page.";
+        return;
+      }
+
+      preview.innerHTML = "";
+
+      const size = 200;
+
+      new QRCode(preview, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: qrColor.value,
+        colorLight: bgColor.value,
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      qrGenerated = true;
+      downloadButton.disabled = false;
+      message.textContent = "QR Code generated successfully!";
     }
 
-    preview.innerHTML = "";
+    generateButton.addEventListener("click", generateQR);
 
-    new QRCode(preview, {
-      text: text,
-      width: 200,
-      height: 200,
-      colorDark: "#000000",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H
+    downloadButton.addEventListener("click", function () {
+      if (!qrGenerated) {
+        message.textContent = "Please generate a QR Code first.";
+        return;
+      }
+
+      const canvas = preview.querySelector("canvas");
+
+      if (!canvas) {
+        message.textContent = "QR Code is not ready. Please try again.";
+        return;
+      }
+
+      const size = Number(qrSize.value);
+
+      const outputCanvas = document.createElement("canvas");
+      outputCanvas.width = size;
+      outputCanvas.height = size;
+
+      const ctx = outputCanvas.getContext("2d");
+
+      ctx.fillStyle = bgColor.value;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.imageSmoothingEnabled = false;
+
+      ctx.drawImage(canvas, 0, 0, size, size);
+
+      const link = document.createElement("a");
+      link.download = "my-qr-code.png";
+      link.href = outputCanvas.toDataURL("image/png");
+      link.click();
+
+      message.textContent = "Your QR Code has been downloaded!";
     });
-  });
-</script>
+
+    [qrColor, bgColor].forEach(function (control) {
+      control.addEventListener("change", function () {
+        if (qrGenerated) {
+          generateQR();
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
-
