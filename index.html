@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My QR Studio</title>
+<title>My QR Studio — Free QR Code Generator</title>
+<meta name="description" content="Free QR code generator to convert websites, Wi-Fi, contacts, emails, phone numbers, locations, calendar events, and social media links into custom QR codes with optional logo.">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -518,10 +519,10 @@ footer {
 
 <div class="container">
 
-    <h1>QR Code Generator</h1>
+    <h1>Free QR Code Generator</h1>
 
     <p class="subtitle">
-        Convert different types of information into QR Codes.
+        Free QR code generator to convert websites, Wi-Fi, contacts, locations, and events into custom QR codes.
     </p>
 
     <div class="main">
@@ -951,18 +952,19 @@ function getValue(id) {
 
 function escapeVCard(value) {
     return value
-        .replace(/\\/g, "\\\\")
-        .replace(/\n/g, "\\n")
-        .replace(/,/g, "\\,")
-        .replace(/;/g, "\\;");
+        .replace(/\/g, "\\")
+        .replace(/
+/g, "\n")
+        .replace(/,/g, "\,")
+        .replace(/;/g, "\;");
 }
 
 function escapeWifi(value) {
     return value
-        .replace(/\\/g, "\\\\")
-        .replace(/;/g, "\\;")
-        .replace(/,/g, "\\,")
-        .replace(/:/g, "\\:");
+        .replace(/\/g, "\\")
+        .replace(/;/g, "\;")
+        .replace(/,/g, "\,")
+        .replace(/:/g, "\:");
 }
 
 
@@ -1029,7 +1031,8 @@ function buildPayload() {
             email ? `EMAIL:${escapeVCard(email)}` : "",
             website ? `URL:${escapeVCard(website)}` : "",
             "END:VCARD"
-        ].filter(Boolean).join("\n");
+        ].filter(Boolean).join("
+");
     }
 
     if (type === "email") {
@@ -1110,10 +1113,11 @@ function buildPayload() {
 
         function escapeEvent(value) {
             return value
-                .replace(/\\/g, "\\\\")
-                .replace(/\n/g, "\\n")
-                .replace(/,/g, "\\,")
-                .replace(/;/g, "\\;");
+                .replace(/\/g, "\\")
+                .replace(/
+/g, "\n")
+                .replace(/,/g, "\,")
+                .replace(/;/g, "\;");
         }
 
         return [
@@ -1126,7 +1130,8 @@ function buildPayload() {
             location ? `LOCATION:${escapeEvent(location)}` : "",
             "END:VEVENT",
             "END:VCALENDAR"
-        ].filter(Boolean).join("\r\n");
+        ].filter(Boolean).join("
+");
     }
 
     if (type === "social") {
@@ -1231,7 +1236,6 @@ logoSize.addEventListener("input", function() {
     }
 
 });
-
 
 // ------------------------------
 // UPLOAD LOGO
