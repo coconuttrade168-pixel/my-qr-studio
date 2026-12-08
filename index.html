@@ -952,19 +952,18 @@ function getValue(id) {
 
 function escapeVCard(value) {
     return value
-        .replace(/\/g, "\\")
-        .replace(/
-/g, "\n")
-        .replace(/,/g, "\,")
-        .replace(/;/g, "\;");
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
 }
 
 function escapeWifi(value) {
     return value
-        .replace(/\/g, "\\")
-        .replace(/;/g, "\;")
-        .replace(/,/g, "\,")
-        .replace(/:/g, "\:");
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/:/g, "\\:");
 }
 
 
@@ -1031,8 +1030,7 @@ function buildPayload() {
             email ? `EMAIL:${escapeVCard(email)}` : "",
             website ? `URL:${escapeVCard(website)}` : "",
             "END:VCARD"
-        ].filter(Boolean).join("
-");
+        ].filter(Boolean).join("\n");
     }
 
     if (type === "email") {
@@ -1113,11 +1111,10 @@ function buildPayload() {
 
         function escapeEvent(value) {
             return value
-                .replace(/\/g, "\\")
-                .replace(/
-/g, "\n")
-                .replace(/,/g, "\,")
-                .replace(/;/g, "\;");
+                .replace(/\\/g, "\\\\")
+                .replace(/\n/g, "\\n")
+                .replace(/,/g, "\\,")
+                .replace(/;/g, "\\;");
         }
 
         return [
@@ -1130,8 +1127,7 @@ function buildPayload() {
             location ? `LOCATION:${escapeEvent(location)}` : "",
             "END:VEVENT",
             "END:VCALENDAR"
-        ].filter(Boolean).join("
-");
+        ].filter(Boolean).join("\r\n");
     }
 
     if (type === "social") {
@@ -1236,6 +1232,7 @@ logoSize.addEventListener("input", function() {
     }
 
 });
+
 
 // ------------------------------
 // UPLOAD LOGO
