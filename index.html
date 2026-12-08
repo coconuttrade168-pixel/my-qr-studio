@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My QR Studio — Free QR Code Generator (No Sign Up)</title>
-<meta name="description" content="Free QR code generator with no sign up. Create custom QR codes with optional logo for websites, Wi-Fi, contacts, email, phone, locations, and events.">
+<title>Free QR Code Generator with Logo — No Sign Up | My QR Studio</title>
+<meta name="description" content="Generate custom QR codes free with no sign up required. Add an optional logo, pick colors, download high-res PNGs, and save history locally in your browser.">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
@@ -836,7 +837,7 @@ function renderFields() {
         );
     }
 
-    if (type === "wifi") {
+if (type === "wifi") {
         html =
             field("ssid", "Wi-Fi Name", "Your Wi-Fi name") +
             field("password", "Wi-Fi Password", "Your password") +
