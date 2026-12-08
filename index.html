@@ -390,9 +390,86 @@ button {
 
 footer {
     text-align: center;
-    padding: 30px 15px;
+    padding: 30px 15px 90px;
     color: #888;
     font-size: 13px;
+}
+
+/* Bottom-Right Store Promo */
+
+.promo-widget {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 265px;
+    background: white;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    padding: 14px 15px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    z-index: 999;
+}
+
+.promo-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.promo-badge {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 3px 7px;
+    border-radius: 999px;
+}
+
+.promo-close {
+    background: transparent;
+    color: #9ca3af;
+    padding: 0 4px;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: bold;
+}
+
+.promo-close:hover {
+    color: #374151;
+}
+
+.promo-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.promo-desc {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.45;
+    margin-bottom: 10px;
+}
+
+.promo-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 7px;
+}
+
+.promo-link:hover {
+    background: #1d4ed8;
 }
 
 @media (max-width: 700px) {
@@ -419,6 +496,13 @@ footer {
 
     .history-actions button {
         flex: 1;
+    }
+
+    .promo-widget {
+        right: 14px;
+        bottom: 14px;
+        width: 230px;
+        padding: 12px;
     }
 }
 </style>
@@ -497,7 +581,7 @@ footer {
 
             <div class="field">
 
-                <label>Company Logo (Optional)</label>
+                <label>Company Logo (optional)</label>
 
                 <div class="upload-box">
 
@@ -650,6 +734,31 @@ footer {
     <br><br>
     © 2026 My QR Studio
 </footer>
+
+<!-- BOTTOM-RIGHT STORE PROMO -->
+
+<aside class="promo-widget" id="promoWidget" aria-label="Featured Store">
+    <div class="promo-top">
+        <span class="promo-badge">Store</span>
+        <button
+            type="button"
+            class="promo-close"
+            id="closePromoBtn"
+            aria-label="Close store promotion"
+        >&times;</button>
+    </div>
+    <div class="promo-title">Coconut Trade Inc.</div>
+    <div class="promo-desc">
+        Explore consumer products, electronic accessories, and wholesale options.
+    </div>
+    <a
+        href="https://coconuttrade168-pixel.github.io/coconut-trade-website/?utm_source=my_qr_studio&utm_medium=corner_widget"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="promo-link"
+        id="promoStoreLink"
+    >Visit Website</a>
+</aside>
 
 <script>
 
@@ -1697,6 +1806,20 @@ document.getElementById("clearHistoryBtn")
         renderHistory();
 
     });
+
+
+// ------------------------------
+// BOTTOM-RIGHT STORE PROMO
+// ------------------------------
+
+const promoWidget = document.getElementById("promoWidget");
+const closePromoBtn = document.getElementById("closePromoBtn");
+
+if (closePromoBtn && promoWidget) {
+    closePromoBtn.addEventListener("click", function() {
+        promoWidget.style.display = "none";
+    });
+}
 
 
 // ------------------------------
